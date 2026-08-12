@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de CPF</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Validador de CPF</h1>
+
+        <input
+            type="text"
+            id="cpf"
+            placeholder="Digite o CPF"
+            maxlength="14"
+        >
+
+        <button onclick="validarCPF()">Validar CPF</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function validarCPF() {
+            const campoCpf = document.getElementById("cpf");
+            const resultado = document.getElementById("resultado");
+
+            const cpf = campoCpf.value.replace(/\D/g, "");
+
+            if (cpf.length !== 11) {
+                resultado.textContent = "CPF inválido.";
+                return;
+            }
+
+            if (/^(\d)\1{10}$/.test(cpf)) {
+                resultado.textContent = "CPF inválido.";
+                return;
+            }
+
+            let soma = 0;
+
+            for (let i = 0; i < 9; i++) {
+                soma += Number(cpf[i]) * (10 - i);
+            }
+
+            let primeiroDigito = (soma * 10) % 11;
+
+            if (primeiroDigito === 10) {
+                primeiroDigito = 0;
+            }
+
+            if (primeiroDigito !== Number(cpf[9])) {
+                resultado.textContent = "CPF inválido.";
+                return;
+            }
+
+            soma = 0;
+
+            for (let i = 0; i < 10; i++) {
+                soma += Number(cpf[i]) * (11 - i);
+            }
+
+            let segundoDigito = (soma * 10) % 11;
+
+            if (segundoDigito === 10) {
+                segundoDigito = 0;
+            }
+
+            if (segundoDigito !== Number(cpf[10])) {
+                resultado.textContent = "CPF inválido.";
+                return;
+            }
+
+            resultado.textContent = "CPF válido.";
+        }
+    </script>
+</body>
+</html>
